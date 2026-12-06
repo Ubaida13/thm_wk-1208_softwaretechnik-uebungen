@@ -1,19 +1,11 @@
 # Von Hand und mit dem Agenten — Terminplaner für die THM
 
-<!-- Aufgaben 1 bis 4 des Übungsblatts und „Vor der nächsten Vorlesung“.
-     Ersetzen Sie jedes „…“ durch Ihre Angabe und fügen Sie so viele
-     Zeilen hinzu, wie Sie benötigen. Löschen Sie die Kommentare, sobald
-     Sie fertig sind. -->
 
 ## Aufgabe 1 — Use-Case-Diagramm
 
-<!-- Schritt 5: Was hat der Agent anders gemacht als Sie? Achten Sie auf
-     Erfundenes und Fehlendes, Use-Case oder Schritt, «include» und
-     «extend», den Anmeldedienst. -->
-
 - 1.  Der Agent hat keine zusätzlichen Akteure erfunden. Beide Diagramme enthalten die vier Akteure und die wichtigsten Funktionen.
 - 2.  Die Aufteilung in 15-Minuten-Zeitfenster ist eher ein automatischer Schritt und kein eigener Use-Case.
-- 3.  Die Aufteilung in 15-Minuten-Zeitfenster ist eher ein automatischer Schritt und kein eigener Use-Case. «include» und «extend»: Beide Diagramme zeigen die Anmeldung als Voraussetzung und die Warteliste mit «extend». Die Bedingung ist, dass die Sprechstunde ausgebucht ist. Die Benachrichtigungen werden mit «include» eingebunden.
+- 3. «include» und «extend»: Beide Diagramme zeigen die Anmeldung als Voraussetzung und die Warteliste mit «extend». Die Bedingung ist, dass die Sprechstunde ausgebucht ist. Die Benachrichtigungen werden mit «include» eingebunden.
 
 **Meine Korrektur in `usecase.puml`:** Ich habe „Buchende benachrichtigen“ in „Gebuchte Studierende benachrichtigen“ umbenannt, damit deutlicher wird, wer benachrichtigt wird.
 
@@ -22,7 +14,7 @@
 
 Der Agent hat die Anmeldung, die Auswahl eines Zeitfensters und die Buchung richtig dargestellt. Die Wiederholung bei einem inzwischen vergebenen Zeitfenster wurde als repeat-Schleife umgesetzt. In meiner Zeichnung gibt es dafür eine zusätzliche Entscheidungsraute, die im Agenten-Diagramm nicht vorhanden ist.
 
-**Die Änderung um die Warteliste: Der Agent hat eine Verzweigung ergänzt: Wenn kein freies Zeitfenster verfügbar ist, kann sich die Studentin auf die Warteliste setzen lassen. Wenn ein Zeitfenster frei ist, läuft der Buchungsprozess wie zuvor weiter.
+**Die Änderung um die Warteliste:** Der Agent hat eine Verzweigung ergänzt: Wenn kein freies Zeitfenster verfügbar ist, kann sich die Studentin auf die Warteliste setzen lassen. Wenn ein Zeitfenster frei ist, läuft der Buchungsprozess wie zuvor weiter.
 
 
 ## Aufgabe 3 — Klassendiagramm
@@ -72,8 +64,8 @@ Der Agent hat die Anmeldung, die Auswahl eines Zeitfensters und die Buchung rich
 
 ### Wo passt es nicht zusammen?
 
-- - Im Klassendiagramm heißen die Klassen "Lehrperson" und "Student", in meiner Zeichnung "Lehrende" und "Studierende"
-- - In meiner Zustandszeichnung fehlen die Zeitbedingung beim Stornieren und die Absage aus allen drei angebotenen Zuständen.
+- Im Klassendiagramm heißen die Klassen „Lehrperson“ und „Student“, in meiner Zeichnung „Lehrende“ und „Studierende“.
+- In meiner Zustandszeichnung fehlen die Zeitbedingung beim Stornieren und die Absage aus allen drei angebotenen Zuständen.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
