@@ -17,68 +17,64 @@
 
 **Meine Korrektur in `usecase.puml`:** Ich habe „Buchende benachrichtigen“ in „Gebuchte Studierende benachrichtigen“ umbenannt, damit deutlicher wird, wer benachrichtigt wird.
 
-<!-- Schritt 6: was Sie selbst im Text geändert haben und warum. -->
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
+Der Agent hat die Anmeldung, die Auswahl eines Zeitfensters und die Buchung richtig dargestellt. Die Wiederholung bei einem inzwischen vergebenen Zeitfenster wurde als repeat-Schleife umgesetzt. In meiner Zeichnung gibt es dafür eine zusätzliche Entscheidungsraute, die im Agenten-Diagramm nicht vorhanden ist.
 
-- …
+**Die Änderung um die Warteliste: Der Agent hat eine Verzweigung ergänzt: Wenn kein freies Zeitfenster verfügbar ist, kann sich die Studentin auf die Warteliste setzen lassen. Wenn ein Zeitfenster frei ist, läuft der Buchungsprozess wie zuvor weiter.
 
-**Die Änderung um die Warteliste:** …
-
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
 
 ## Aufgabe 3 — Klassendiagramm
 
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
-
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | 0 |
+| technische statt fachliche Datentypen | 0 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | 0 |
+| fehlende oder abweichende Multiplizitäten | 0 | 0 |
+| Assoziation statt Komposition | 0 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:** Die Regeln haben die fehlenden Datentypen verbessert. Die übrigen Beziehungen waren bereits im ersten Entwurf richtig.
 
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
+- Nur Klassen und Attribute aus der Beschreibung verwenden.
+- Keine künstlichen Schlüssel wie `id` ergänzen.
+- Fachliche Datentypen verwenden.
+- Alle Multiplizitäten korrekt angeben.
+- Vererbung und Komposition passend einsetzen.
+- Keine Operationen hinzufügen.
 
-- …
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Lehrperson nicht ausdrücklich genannt | nicht berechtigt | Die Übergänge sind ausreichend beschriftet. |
+| Kein expliziter Endzustand | nicht berechtigt | Die endgültigen Zustände haben keine ausgehenden Übergänge. |
+| Zeitbedingung als Guard | nicht berechtigt | Die Bedingung ist passend dargestellt. |
 
 ## Ein System, vier Sichten
 
-<!-- Vor der nächsten Vorlesung. -->
 
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Studierende | Akteur | Studentin | Studierende(r) | — |
+| Lehrperson | Akteur | Lehrperson benachrichtigen | Lehrende(r) | — |
+| Sprechstunde | Sprechstunde anlegen | Sprechstunde auswählen | Sprechstunde | — |
+| Zeitfenster | Zeitfenster buchen | Zeitfenster auswählen | Zeitfenster | frei, gebucht, gesperrt |
+| Buchung | — | Buchung eintragen | Buchung | — |
 
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
 
 ### Wo passt es nicht zusammen?
 
-- …
+- - Im Klassendiagramm heißen die Klassen "Lehrperson" und "Student", in meiner Zeichnung "Lehrende" und "Studierende"
+- - In meiner Zustandszeichnung fehlen die Zeitbedingung beim Stornieren und die Absage aus allen drei angebotenen Zuständen.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 25 Vorkommen in 5 Dateien
